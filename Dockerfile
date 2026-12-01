@@ -9,8 +9,12 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 RUN corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm install --frozen-lockfile
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+# @cars-world/cars-master comes from GitHub Packages; the build passes a
+# .npmrc with a token that may read it as the secret npmrc, which never
+# lands in a layer of the image
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc \
+    pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm exec vite build && pnpm prune --prod
 

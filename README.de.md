@@ -18,9 +18,12 @@ Master der Seite origin der cars-Beispiel-App, wo Kataloge ursprünglich erfasst
 
 - Die Seite origin der cars-Beispiel-App betreibt einen eigenen Master,
   wo Kataloge ursprünglich erfasst werden
-- Später hält er alle Daten seiner Seite auf `@rljson/server`; vorerst
-  antwortet er mit dem Hello World: `GET /`, `GET /api/hello` und
-  `GET /health`
+- Er instanziiert `@cars-world/cars-master` mit dem Namen und dem Gruß
+  seiner Seite; der Master beantwortet `GET /`, `GET /api/hello`,
+  `GET /health` und `POST /api/storage/check`
+- Ohne Azure läuft er auf SQLite und dem lokalen Dateisystem; im Cluster
+  auf seiner eigenen Azure-SQL-Datenbank und seinem Blob-Container
+  (`CARS_STORAGE=azure`, siehe `@cars-world/cars-master`)
 - Er läuft als Container in den Stufen `dev`, `test` und `prod`, auch
   hinter einem Proxy, der ihn unter einem Pfad ausliefert und dieses
   Präfix entfernt
@@ -41,7 +44,15 @@ Den Server starten:
 ```ts
 import { start } from '@cars-world/cars-origin-master';
 
-await start({ PORT: '3000' });
+await start({ PORT: '3000', CARS_STORAGE: 'dev', CARS_DATA_DIR: './data' });
+```
+
+Die Installation braucht ein Token, das `@cars-world/cars-master` aus
+GitHub Packages lesen darf, siehe dessen README. Der Image-Build bekommt
+es als Build-Secret `npmrc`:
+
+```bash
+docker build --secret id=npmrc,src=$HOME/.npmrc .
 ```
 
 `GET /` antwortet dann mit `Hello from cars-origin-master <version>`.
@@ -71,7 +82,7 @@ az acr build --registry crcars \
 
 ## Grenzen
 
-- Hält noch keine Daten, nur den Gruß
+- Hält noch keine Daten; nur die Speicherprüfung von `cars-master` schreibt
 
 ## Dokumentation
 

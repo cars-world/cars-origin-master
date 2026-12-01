@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Instantiate `@cars-world/cars-master` from GitHub Packages with the name
+  and the greeting of this side, instead of an HTTP server of its own:
+  the master gets its storage from `CARS_STORAGE`, `POST
+  /api/storage/check` and `GET /health` without touching the storage
+- The image build and the tests read `@cars-world` with a token: the
+  image build as the build secret `npmrc`, the workflows with the token of
+  the repo (`packages: read`)
+
 - The image runs with `node` alone: npm, npx, corepack and yarn of the
   base image are removed, and its Alpine packages are upgraded while
   building: no high or critical findings with a fix
