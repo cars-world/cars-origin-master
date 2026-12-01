@@ -4,5 +4,5 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-export { CarsOriginMaster, hello } from './cars-origin-master.ts';
+export { hello } from './cars-origin-master.ts';
 export { defaultPort, start } from './start.ts';

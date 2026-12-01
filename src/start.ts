@@ -4,25 +4,31 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
+import { defaultPort, start as startMaster } from '@cars-world/cars-master';
+
 import { Server } from 'node:http';
 
-import { CarsOriginMaster } from './cars-origin-master.ts';
+import { hello } from './cars-origin-master.ts';
 
-/** The port used when the environment sets none */
-export const defaultPort = 3000;
+export { defaultPort };
 
 /**
- * Starts the master data server as the container runs it
+ * Starts the master of the origin side, where catalogs are captured
+ * originally: `cars-master` with the name and the greeting of this side.
+ * The storage comes from the environment, see `CARS_STORAGE` of
+ * `@cars-world/cars-master`.
  * @param env - The environment; `PORT` selects the port
- * @param log - Where the start message goes
+ * @param log - Where the start messages go
  * @returns The listening server
  */
-export async function start(
+export function start(
   env: Record<string, string | undefined> = process.env,
   log: (message: string) => void = console.log,
 ): Promise<Server> {
-  const port = env['PORT'] ? Number(env['PORT']) : defaultPort;
-  const server = await new CarsOriginMaster().listen(port);
-  log(`cars-origin-master listens on port ${port}`);
-  return server;
+  return startMaster({
+    env,
+    log,
+    name: 'cars-origin-master',
+    greeting: hello(),
+  });
 }
