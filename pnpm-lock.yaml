@@ -5,11 +5,16 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@cars-world/cars-master': link:./.gg/ts_links/@cars-world/cars-master
   eslint-plugin-tsdoc>@typescript-eslint/utils: ^8.60.1
 
 importers:
 
   .:
+    dependencies:
+      '@cars-world/cars-master':
+        specifier: link:.gg/ts_links/@cars-world/cars-master
+        version: link:.gg/ts_links/@cars-world/cars-master
     devDependencies:
       '@rljson/dna-rljson':
         specifier: ^0.3.2
