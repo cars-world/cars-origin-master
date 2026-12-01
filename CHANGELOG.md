@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Seed the example world `originWorld` of `@cars-world/cars-master` into
+  an empty database: two manufacturers with two catalogs each, twelve cars per catalog; export `ready`
 - Instantiate `@cars-world/cars-master` from GitHub Packages with the name
   and the greeting of this side, instead of an HTTP server of its own:
   the master gets its storage from `CARS_STORAGE`, `POST
