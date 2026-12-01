@@ -4,13 +4,28 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-import { defaultPort, start as startMaster } from '@cars-world/cars-master';
+import {
+  defaultPort,
+  ready,
+  start as startMaster,
+  type WorldCfg,
+} from '@cars-world/cars-master';
 
 import { Server } from 'node:http';
 
 import { hello } from './cars-origin-master.ts';
 
-export { defaultPort };
+export { defaultPort, ready };
+
+/**
+ * The example world of the origin side: two manufacturers with two catalogs each, every catalog in
+ * two model years, twelve cars per catalog
+ */
+export const originWorld: WorldCfg = {
+  manufacturers: { count: 2, catalogsPerManufacturer: 2 },
+  catalogs: { carsPerCatalog: 12, revisions: { count: 1 } },
+  layers: { parts: false, cad: false, workshops: false },
+};
 
 /**
  * Starts the master of the origin side, where catalogs are captured
@@ -30,5 +45,6 @@ export function start(
     log,
     name: 'cars-origin-master',
     greeting: hello(),
+    world: originWorld,
   });
 }

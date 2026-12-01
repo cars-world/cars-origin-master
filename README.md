@@ -55,6 +55,11 @@ docker build --secret id=npmrc,src=$HOME/.npmrc .
 
 `GET /` then answers `Hello from cars-origin-master <version>`.
 
+On start it writes the example world `originWorld` into an empty
+database: two manufacturers with two catalogs each, twelve cars per catalog, every catalog in two model years.
+`GET /api/preview/catalogs` lists its 8 catalogs,
+`GET /api/preview/catalogs/<id>/cars` the cars of one.
+
 ### Container
 
 Build the image in the registry `crcars`, tagged with the version:
