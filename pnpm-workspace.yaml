@@ -1,3 +1,2 @@
 overrides:
-  "@cars-world\/cars-master": link:./.gg/ts_links/@cars-world/cars-master
   "eslint-plugin-tsdoc>@typescript-eslint/utils": "^8.60.1"

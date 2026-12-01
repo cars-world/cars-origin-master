@@ -52,7 +52,7 @@
     "vitest-dom": "^0.1.1"
   },
   "dependencies": {
-    "@cars-world/cars-master": "0.1.0"
+    "@cars-world/cars-master": "0.2.0"
   },
   "packageManager": "pnpm@10.11.0"
 }
