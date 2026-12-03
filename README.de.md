@@ -24,6 +24,9 @@ Master der Seite origin der cars-Beispiel-App, wo Kataloge ursprünglich erfasst
 - Ohne Azure läuft er auf SQLite und dem lokalen Dateisystem; im Cluster
   auf seiner eigenen Azure-SQL-Datenbank und seinem Blob-Container
   (`CARS_STORAGE=azure`, siehe `@cars-world/cars-master`)
+- Mit `CARS_HUB=on` bedient er zusätzlich `@rljson/server` unter
+  `/api/socket.io` auf demselben Speicher (siehe
+  `@cars-world/cars-master`); im Cluster nur in `dev`
 - Er läuft als Container in den Stufen `dev`, `test` und `prod`, auch
   hinter einem Proxy, der ihn unter einem Pfad ausliefert und dieses
   Präfix entfernt

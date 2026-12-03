@@ -6,7 +6,7 @@
 
 {
   "name": "@cars-world/cars-origin-master",
-  "summary": "Master of the origin side of the cars example app, where catalogs are captured originally; instantiates @cars-world/cars-master with its name, greeting and example world (two manufacturers with two catalogs each) with the version, storage from CARS_STORAGE; runs as a container in the stages dev, test and prod.",
+  "summary": "Master of the origin side of the cars example app, where catalogs are captured originally; instantiates @cars-world/cars-master with its name, greeting and example world (two manufacturers with two catalogs each) with the version, storage from CARS_STORAGE, @rljson/server with CARS_HUB=on; runs as a container in the stages dev, test and prod.",
   "domain": [
     "master of the origin side: later holds all data of the side, on @rljson/server",
     "container cars-origin-master, Node, uid 1000, port 3000",
