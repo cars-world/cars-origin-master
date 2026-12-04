@@ -1,2 +1,6 @@
 overrides:
+  "@rljson\/edge": link:./.gg/ts_links/@rljson/edge
+  "@cars-world\/cars-master": link:./.gg/ts_links/@cars-world/cars-master
   "eslint-plugin-tsdoc>@typescript-eslint/utils": "^8.60.1"
+  "@rljson\/server": link:./.gg/ts_links/@rljson/server
+  "@rljson\/db": link:./.gg/ts_links/@rljson/db
